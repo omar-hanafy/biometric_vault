@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:biometric_vault/biometric_vault.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:logging_appenders/logging_appenders.dart';
+import 'package:material_ui/material_ui.dart';
 
 final MemoryAppender logMessages = MemoryAppender();
 
@@ -41,7 +41,6 @@ class ShortFormatter extends LogRecordFormatter {
     if (rec.error != null) {
       sb.write(rec.error);
     }
-    // ignore: avoid_as
     final stackTrace =
         rec.stackTrace ??
         (rec.error is Error ? (rec.error as Error).stackTrace : null);
@@ -73,17 +72,15 @@ class MyApp extends StatefulWidget {
 class MyAppState extends State<MyApp> {
   final String baseName = 'default';
 
-  static final _authStorageInitOptions = StorageFileInitOptions();
-  static final _silentWritesInitOptions = StorageFileInitOptions(
+  static const _authStorageInitOptions = StorageFileInitOptions();
+  static const _silentWritesInitOptions = StorageFileInitOptions(
     silentWrites: true,
   );
-  static final _customPromptInitOptions = StorageFileInitOptions(
+  static const _customPromptInitOptions = StorageFileInitOptions(
     androidBiometricOnly: false,
-    androidAuthenticationValidityDuration: const Duration(seconds: 5),
+    androidAuthenticationValidityDuration: Duration(seconds: 5),
     darwinBiometricOnly: false,
-    darwinTouchIDAuthenticationForceReuseContextDuration: const Duration(
-      seconds: 5,
-    ),
+    darwinTouchIDAuthenticationForceReuseContextDuration: Duration(seconds: 5),
   );
 
   BiometricVaultFile? _authStorage;
@@ -155,7 +152,7 @@ class MyAppState extends State<MyApp> {
                 }
                 _storage = await BiometricVault().getStorage(
                   '${baseName}_unauthenticated',
-                  options: StorageFileInitOptions(
+                  options: const StorageFileInitOptions(
                     authenticationRequired: false,
                   ),
                 );

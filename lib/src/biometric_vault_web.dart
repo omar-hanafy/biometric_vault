@@ -1,10 +1,9 @@
 import 'dart:async';
-import 'package:web/web.dart' as web show window;
 
 import 'package:biometric_vault/src/biometric_vault.dart';
+import 'package:biometric_vault/src/storage_name.dart';
 import 'package:flutter_web_plugins/flutter_web_plugins.dart';
-
-import 'storage_name.dart';
+import 'package:web/web.dart' as web show window;
 
 /// A web implementation of the BiometricVault plugin.
 class BiometricVaultPluginWeb extends BiometricVault {

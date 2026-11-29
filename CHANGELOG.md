@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3
+
+- Update the bundled example to use Flutter's standalone Material library.
+  The example and plugin continue to support Flutter 3.44 and Dart 3.12.
+- Fix API reference links in the package library documentation.
+
 ## 1.1.2
 
 - Apply the documented storage-name checks consistently on all platforms,

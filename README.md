@@ -81,8 +81,11 @@ in `biometric_vault` and encrypt your bulk data with it.
 | Windows | Credential Manager | none |
 | Web | plaintext `localStorage`, **not secure** | none |
 
-Minimum supported SDKs: Flutter `3.44` / Dart `3.12`.
-The release is verified with Flutter `3.47.7` / Dart `3.13.5`.
+The table lists the plugin's platform minimums. The host app must also meet
+its Flutter SDK's platform requirements.
+
+The package and example are tested on Flutter `3.44.0` / Dart `3.12.0`
+(the minimum) and Flutter `3.50.1` / Dart `3.14.0`.
 
 ## Getting started
 
@@ -90,7 +93,7 @@ Add the dependency:
 
 ```yaml
 dependencies:
-  biometric_vault: ^1.1.2
+  biometric_vault: ^1.1.3
 ```
 
 ### Android
