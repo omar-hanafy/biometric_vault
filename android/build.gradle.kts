@@ -8,11 +8,9 @@ rootProject.allprojects {
     }
 }
 
-// Kotlin support comes from Flutter's Built-in Kotlin (Flutter 3.44+), so the
-// Kotlin Gradle Plugin must not be applied here:
+// The host supplies Kotlin. Flutter 3.44 applies the Kotlin Gradle plugin
+// for AGP 9. Flutter 3.47 and later also support AGP's built-in Kotlin.
 // https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
-// Resolve AGP/Kotlin from the consuming Flutter app so the library does not
-// force newer Gradle or Kotlin versions than that app supports.
 plugins {
     id("com.android.library")
 }

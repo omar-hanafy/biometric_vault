@@ -81,8 +81,11 @@ in `biometric_vault` and encrypt your bulk data with it.
 | Windows | Credential Manager | none |
 | Web | plaintext `localStorage`, **not secure** | none |
 
-Minimum supported SDKs: Flutter `3.44` / Dart `3.12`.
-The release is verified with Flutter `3.47.7` / Dart `3.13.5`.
+The table lists the plugin's platform minimums. The host app must also meet
+its Flutter SDK's platform requirements.
+
+The package and example are tested on Flutter `3.44.0` / Dart `3.12.0`
+(the minimum) and Flutter `3.50.1` / Dart `3.14.0`.
 
 ## Getting started
 
@@ -90,12 +93,15 @@ Add the dependency:
 
 ```yaml
 dependencies:
-  biometric_vault: ^1.1.2
+  biometric_vault: ^1.1.3
 ```
 
 ### Android
 
 - Android 7.0 (API level `24`) or newer.
+- With Android Gradle Plugin 9, Flutter 3.44–3.46 hosts need
+  `android.builtInKotlin=false`. Flutter 3.47 and later also support built-in
+  Kotlin. [Flutter migration guide](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#validate)
 - The host activity must extend `FlutterFragmentActivity`, otherwise every
   authenticated operation fails with `AuthExceptionCode.failedToStart`.
 - The activity theme must inherit from `Theme.AppCompat`.

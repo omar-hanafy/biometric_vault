@@ -1,10 +1,9 @@
 import 'dart:async';
 
+import 'package:biometric_vault/src/storage_name.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
-
-import 'storage_name.dart';
 
 /// The device's ability to authenticate the user, as reported by
 /// [BiometricVault.canAuthenticate].

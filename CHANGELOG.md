@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.3
+
+- Update the bundled example to use Flutter's standalone Material library.
+  The example and plugin continue to support Flutter 3.44 and Dart 3.12.
+- Build the Android example with AGP 9.3.1, Gradle 9.5, and Kotlin 2.4.20
+  on Flutter 3.50. The example defaults to the Kotlin mode supported by
+  Flutter 3.44. Hosts on Flutter 3.47 or later can enable built-in Kotlin.
+- Fix API reference links in the package library documentation.
+
 ## 1.1.2
 
 - Apply the documented storage-name checks consistently on all platforms,

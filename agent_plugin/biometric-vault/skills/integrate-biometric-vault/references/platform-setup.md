@@ -1,8 +1,7 @@
 # Per-platform setup for biometric_vault
 
-Facts below come from the plugin's native sources. Baseline: Flutter 3.44+ /
-Dart 3.12+, biometric_vault ^1.1.2. Current release checks use Flutter 3.47.7 /
-Dart 3.13.5.
+The plugin supports Flutter 3.44 and Dart 3.12 or later. CI checks the minimum
+SDK and the stable Flutter version pinned in the repository workflow.
 
 ## Android (API 24+)
 

@@ -1,11 +1,10 @@
 import 'dart:convert';
 import 'dart:ffi';
 
+import 'package:biometric_vault/src/biometric_vault.dart';
+import 'package:biometric_vault/src/storage_name.dart';
 import 'package:ffi/ffi.dart';
 import 'package:win32/win32.dart';
-
-import './biometric_vault.dart';
-import 'storage_name.dart';
 
 /// The Windows implementation of [BiometricVault].
 ///

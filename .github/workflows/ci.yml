@@ -22,7 +22,7 @@ jobs:
       - name: Setup Flutter (stable)
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
-          flutter-version: '3.47.7'
+          flutter-version: '3.50.1'
           channel: stable
           cache: true
 
@@ -104,7 +104,7 @@ jobs:
       - name: Setup Flutter (stable)
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
-          flutter-version: '3.47.7'
+          flutter-version: '3.50.1'
           channel: stable
           cache: true
 
@@ -133,8 +133,25 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub downgrade --no-example
-      - run: flutter analyze lib test
-      - run: flutter test
+      - run: flutter analyze --no-pub lib test
+      - run: flutter test --no-pub
+
+      - name: Check the example on the minimum SDK
+        working-directory: example
+        run: |
+          flutter pub get
+          flutter analyze --no-pub
+          flutter test --no-pub
+
+      - name: Set up Java for the Android example
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build the Android example on the minimum SDK
+        working-directory: example
+        run: flutter build apk --debug --no-pub
 
   build-example:
     name: Build example (${{ matrix.name }})
@@ -145,7 +162,9 @@ jobs:
         include:
           - name: android
             os: ubuntu-latest
-            command: flutter build appbundle && cd android && ./gradlew :biometric_vault:testDebugUnitTest
+            command: >-
+              flutter build appbundle --android-project-arg=android.builtInKotlin=true &&
+              cd android && ./gradlew -Pandroid.builtInKotlin=true :biometric_vault:testDebugUnitTest
             java: true
           - name: ios
             os: macos-latest
@@ -181,7 +200,7 @@ jobs:
       - name: Setup Flutter (stable)
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
-          flutter-version: '3.47.7'
+          flutter-version: '3.50.1'
           channel: stable
           cache: true
 
