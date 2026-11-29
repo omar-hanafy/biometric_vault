@@ -8,7 +8,7 @@ repository: https://github.com/omar-hanafy/biometric_vault
 issue_tracker: https://github.com/omar-hanafy/biometric_vault/issues
 
 environment:
-  # Flutter 3.44 / Dart 3.12 are required for Built-in Kotlin on Android.
+  # Flutter 3.44 introduced support for Android Gradle Plugin 9.
   sdk: '>=3.12.0 <4.0.0'
   flutter: ">=3.44.0"
 

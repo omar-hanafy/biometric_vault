@@ -99,6 +99,9 @@ dependencies:
 ### Android
 
 - Android 7.0 (API level `24`) or newer.
+- With Android Gradle Plugin 9, Flutter 3.44–3.46 hosts need
+  `android.builtInKotlin=false`. Flutter 3.47 and later also support built-in
+  Kotlin. [Flutter migration guide](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#validate)
 - The host activity must extend `FlutterFragmentActivity`, otherwise every
   authenticated operation fails with `AuthExceptionCode.failedToStart`.
 - The activity theme must inherit from `Theme.AppCompat`.
